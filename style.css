@@ -49,11 +49,25 @@ h2 {
 .subtabs {
   gap: 8px 16px;
   margin-top: 24px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #d9d9d9;
 }
 
-.subtabs a {
+.subtabs button {
+  border: 0;
+  padding: 4px 0;
+  background: none;
+  color: #202020;
+  font-family: inherit;
   font-size: 15px;
+  cursor: pointer;
+}
+
+.subtabs button:hover,
+.subtabs button:focus,
+.subtabs button.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 section {

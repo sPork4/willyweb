@@ -17,32 +17,54 @@
   <main>
     <h1>Published Works</h1>
 
-    <nav class="subtabs" aria-label="Published works by publication">
-      <a href="#publication-one">Publication One</a>
-      <a href="#publication-two">Publication Two</a>
-      <a href="#publication-three">Publication Three</a>
-      <a href="#publication-four">Publication Four</a>
-    </nav>
+    <div class="subtabs" role="tablist" aria-label="Published works by publication">
+      <button class="active" type="button" role="tab" aria-selected="true" aria-controls="publication-one">Publication One</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="publication-two">Publication Two</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="publication-three">Publication Three</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="publication-four">Publication Four</button>
+    </div>
 
-    <section id="publication-one">
+    <section class="publication-panel" id="publication-one" role="tabpanel">
       <h2>Publication One</h2>
       <p>Add published writing from this publication here.</p>
     </section>
 
-    <section id="publication-two">
+    <section class="publication-panel" id="publication-two" role="tabpanel" hidden>
       <h2>Publication Two</h2>
       <p>Add published writing from this publication here.</p>
     </section>
 
-    <section id="publication-three">
+    <section class="publication-panel" id="publication-three" role="tabpanel" hidden>
       <h2>Publication Three</h2>
       <p>Add published writing from this publication here.</p>
     </section>
 
-    <section id="publication-four">
+    <section class="publication-panel" id="publication-four" role="tabpanel" hidden>
       <h2>Publication Four</h2>
       <p>Add published writing from this publication here.</p>
     </section>
   </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.subtabs [role="tab"]');
+    const panels = document.querySelectorAll('.publication-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => {
+          item.classList.remove('active');
+          item.setAttribute('aria-selected', 'false');
+        });
+
+        panels.forEach((panel) => {
+          panel.hidden = true;
+        });
+
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
+      });
+    });
+  </script>
 </body>
 </html>
