@@ -17,54 +17,10 @@
   <main>
     <h1>Published Works</h1>
 
-    <div class="subtabs" role="tablist" aria-label="Published works by publication">
-      <button class="active" type="button" role="tab" aria-selected="true" aria-controls="publication-one">Publication One</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="publication-two">Publication Two</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="publication-three">Publication Three</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="publication-four">Publication Four</button>
-    </div>
-
-    <section class="publication-panel" id="publication-one" role="tabpanel">
-      <h2>Publication One</h2>
-      <p>Add published writing from this publication here.</p>
-    </section>
-
-    <section class="publication-panel" id="publication-two" role="tabpanel" hidden>
-      <h2>Publication Two</h2>
-      <p>Add published writing from this publication here.</p>
-    </section>
-
-    <section class="publication-panel" id="publication-three" role="tabpanel" hidden>
-      <h2>Publication Three</h2>
-      <p>Add published writing from this publication here.</p>
-    </section>
-
-    <section class="publication-panel" id="publication-four" role="tabpanel" hidden>
-      <h2>Publication Four</h2>
-      <p>Add published writing from this publication here.</p>
-    </section>
+    <p>
+      <strong><a href="https://apricitymagazine.com/portfolio/hostile-architecture/" target="_blank" rel="noopener noreferrer">Hostile Architecture</a></strong><br>
+      Apricity, University of Texas Press, Volume X
+    </p>
   </main>
-
-  <script>
-    const tabs = document.querySelectorAll('.subtabs [role="tab"]');
-    const panels = document.querySelectorAll('.publication-panel');
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((item) => {
-          item.classList.remove('active');
-          item.setAttribute('aria-selected', 'false');
-        });
-
-        panels.forEach((panel) => {
-          panel.hidden = true;
-        });
-
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
-      });
-    });
-  </script>
 </body>
 </html>
