@@ -89,10 +89,13 @@ p a {
 }
 
 .publication-cover-column {
+  width: 220px;
+  min-width: 0;
   margin: 0;
 }
 
 .publication-cover {
+  width: 100%;
   aspect-ratio: 3 / 4;
   margin: 0;
   overflow: hidden;
@@ -198,6 +201,10 @@ li {
 
   .publication-entry {
     grid-template-columns: 1fr;
+  }
+
+  .publication-cover-column {
+    width: 100%;
   }
 
   .publication-cover {
