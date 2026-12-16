@@ -1,0 +1,5 @@
+Contact: mailto:william.benson@outlook.com
+Expires: 2027-12-11T00:00:00Z
+Canonical: https://glasswaterfalls.com/.well-known/security.txt
+Policy: https://glasswaterfalls.com/contact.html
+Preferred-Languages: en
